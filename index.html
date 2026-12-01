@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DriveX at IEEE IV 2027 in Perth brings together the intelligent-vehicle, ITS, robotics, and machine-learning communities to discuss foundation models, VLA models, world models, V2X cooperation, safety validation, and human-centred autonomy.">
+  <meta name="keywords" content="DriveX, IV 2027, IEEE Intelligent Vehicles Symposium, Perth, foundation models, autonomous driving, V2X, world models, VLA, safety validation">
+  <meta name="theme-color" content="#0b2239">
+  <meta property="og:title" content="DriveX@IV 2027 | Foundation Models for Autonomous Driving">
+  <meta property="og:description" content="A full-day IEEE IV 2027 workshop in Perth, Australia, on foundation models for autonomous driving, with 16 keynotes, two panels, IEEE-published papers, and the eight-track DriveX Challenge.">
+  <meta property="og:image" content="https://drivex-workshop.github.io/iv2027/static/img/perth.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drivex-workshop.github.io/iv2027/">
+  <title>DriveX@IV 2027 | Foundation Models for Autonomous Driving</title>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <style>
+    :root {
+      --ink: #0b2239;
+      --ink-2: #173a59;
+      --blue: #174a7e;
+      --blue-bright: #2f83c5;
+      --cyan: #41c7c7;
+      --gold: #f2b84b;
+      --paper: #ffffff;
+      --wash: #f3f7fb;
+      --wash-2: #eaf2f8;
+      --text: #24384b;
+      --muted: #64778a;
+      --line: #d7e3ed;
+      --shadow: 0 18px 50px rgba(11, 34, 57, 0.10);
+      --radius: 22px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+      background: var(--wash);
+    }
+
+    body {
+      color: var(--text);
+      background: var(--wash);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    a:hover {
+      color: var(--blue-bright);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .site-nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      min-height: 68px;
+      background: rgba(7, 26, 44, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 26px rgba(4, 19, 32, 0.18);
+    }
+
+    .site-nav .navbar-brand,
+    .site-nav .navbar-menu {
+      min-height: 68px;
+    }
+
+    .site-nav .navbar-item,
+    .site-nav .navbar-link {
+      color: rgba(255, 255, 255, 0.83);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .site-nav .navbar-item:hover,
+    .site-nav .navbar-item.is-active,
+    .site-nav .navbar-link:hover {
+      color: #ffffff;
+      background: rgba(65, 199, 199, 0.12);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--cyan), #b7f1e8);
+      box-shadow: 0 7px 22px rgba(65, 199, 199, 0.25);
+    }
+
+    .brand-logo-img {
+      display: block;
+      height: 22px;
+      width: auto;
+    }
+
+    .brand-copy strong,
+    .brand-copy span {
+      display: block;
+    }
+
+    .brand-copy strong {
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-copy span {
+      margin-top: 0.13rem;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .site-nav .navbar-burger {
+      color: #ffffff;
+      height: 68px;
+    }
+
+    .drivex-hero {
+      position: relative;
+      display: grid;
+      min-height: 780px;
+      padding: 126px 1.5rem 88px;
+      overflow: hidden;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 80% 16%, rgba(65, 199, 199, 0.22), transparent 32%),
+        linear-gradient(180deg, rgba(5, 24, 41, 0.55) 0%, rgba(5, 24, 41, 0.10) 38%, rgba(5, 24, 41, 0.18) 70%, rgba(5, 24, 41, 0.78) 100%),
+        linear-gradient(100deg, rgba(5, 24, 41, 0.78) 0%, rgba(8, 36, 60, 0.42) 48%, rgba(8, 36, 60, 0.08) 100%),
+        url("static/img/perth.png") center 58% / cover no-repeat;
+      background-color: var(--ink);
+    }
+
+    .drivex-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      margin: auto;
+    }
+
+    .hero-logo-img {
+      display: block;
+      height: clamp(38px, 5.5vw, 58px);
+      width: auto;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 26px rgba(65, 199, 199, 0.35));
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #dffafa;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 7px rgba(65, 199, 199, 0.12);
+    }
+
+    .hero-title {
+      text-shadow: 0 4px 30px rgba(3, 14, 26, 0.55);
+      max-width: 920px;
+      margin: 1.6rem 0 1rem;
+      color: #ffffff;
+      font-size: clamp(3.25rem, 7.8vw, 6.8rem);
+      font-weight: 850;
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+      text-wrap: balance;
+    }
+
+    .hero-title span {
+      color: var(--cyan);
+    }
+
+    .hero-subtitle {
+      text-shadow: 0 2px 18px rgba(3, 14, 26, 0.65);
+      max-width: 780px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.77);
+      font-size: clamp(1.08rem, 2.1vw, 1.35rem);
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2rem 0 0;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 700;
+    }
+
+    .hero-meta i {
+      color: var(--cyan);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .hero-actions .button {
+      height: auto;
+      padding: 0.82rem 1.25rem;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .hero-actions .primary-cta {
+      color: var(--ink);
+      background: var(--cyan);
+    }
+
+    .hero-actions .secondary-cta {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.20);
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 3.4rem;
+    }
+
+    .hero-pillar {
+      min-height: 112px;
+      padding: 1.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-pillar strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .hero-pillar span {
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 0.88rem;
+    }
+
+    .section-shell {
+      padding: 5.5rem 1.5rem;
+    }
+
+    .section-shell.is-white {
+      background: var(--paper);
+    }
+
+    .section-shell.is-tinted {
+      background: linear-gradient(180deg, var(--wash), #eef5fa);
+    }
+
+    .content-wrap {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(300px, 1.08fr);
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.7rem;
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--cyan);
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+      font-weight: 850;
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .intro-copy {
+      font-size: 1.07rem;
+    }
+
+    .intro-copy p:first-child {
+      margin-top: 0;
+    }
+
+    .outcome-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #ffffff, #f0f7fb);
+      box-shadow: var(--shadow);
+    }
+
+    .outcome-card h3 {
+      margin: 0 0 0.9rem;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .outcome-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .outcome-card li + li {
+      margin-top: 0.55rem;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .topic-card {
+      position: relative;
+      min-height: 122px;
+      padding: 1.2rem 1.2rem 1.2rem 1.3rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(11, 34, 57, 0.055);
+    }
+
+    .topic-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -24px -30px auto;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(65, 199, 199, 0.10);
+    }
+
+    .topic-card i {
+      color: var(--blue-bright);
+      font-size: 1.15rem;
+    }
+
+    .topic-card strong {
+      display: block;
+      margin-top: 0.65rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .table-shell {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .program-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .program-table th,
+    .program-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .program-table th {
+      color: #ffffff;
+      background: var(--ink);
+      font-size: 0.73rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .program-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .program-table td:first-child {
+      width: 180px;
+      color: var(--blue);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .program-table tbody tr:nth-child(even) {
+      background: #f7fafc;
+    }
+
+    .program-table tbody tr:hover {
+      background: #edf7f7;
+    }
+
+    .schedule-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .person-card {
+      position: relative;
+      display: block;
+      min-height: 238px;
+      padding: 1.25rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 12px 32px rgba(11, 34, 57, 0.065);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .person-card::after {
+      content: "↗";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: #9eb0c1;
+      font-weight: 800;
+    }
+
+    .person-card:hover {
+      color: var(--text);
+      transform: translateY(-4px);
+      border-color: rgba(47, 131, 197, 0.45);
+      box-shadow: 0 18px 42px rgba(11, 34, 57, 0.12);
+    }
+
+    .person-avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border-radius: 24px;
+      color: var(--ink);
+      background: linear-gradient(135deg, #c8eef0, #dce8f5);
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .person-avatar img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #eef3f7;
+    }
+
+    .person-name {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 850;
+      line-height: 1.25;
+    }
+
+    .person-affiliation {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .paper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, 0.82fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .paper-card,
+    .dates-card,
+    .challenge-card {
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .track-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.66rem;
+      border-radius: 999px;
+      color: #0a5c5c;
+      background: #dff7f4;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .paper-card h3,
+    .dates-card h3,
+    .challenge-card h3 {
+      margin: 1rem 0 0.7rem;
+      color: var(--ink);
+      font-size: 1.45rem;
+      font-weight: 850;
+      line-height: 1.2;
+    }
+
+    .paper-card ul {
+      margin: 1.15rem 0;
+      padding-left: 1.2rem;
+    }
+
+    .paper-card li + li {
+      margin-top: 0.55rem;
+    }
+
+    .coming-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--wash-2);
+      font-weight: 800;
+      cursor: not-allowed;
+    }
+
+    .date-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 0.7rem;
+      padding: 0.72rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date-row:last-child {
+      border-bottom: 0;
+    }
+
+    .date-row dt {
+      color: var(--blue);
+      font-weight: 850;
+    }
+
+    .date-row dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .award-banner {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.3rem;
+      align-items: center;
+      padding: 2rem;
+      overflow: hidden;
+      border-radius: 26px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(242, 184, 75, 0.26), transparent 34%),
+        linear-gradient(125deg, var(--ink), #174a7e);
+      box-shadow: var(--shadow);
+    }
+
+    .award-icon {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      color: var(--ink);
+      background: var(--gold);
+      font-size: 1.9rem;
+    }
+
+    .award-banner h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 1.65rem;
+      font-weight: 850;
+    }
+
+    .award-banner p {
+      margin: 0.3rem 0 0;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .award-pool {
+      color: var(--gold);
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .challenge-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff, #eaf7f7);
+    }
+
+    .challenge-card h3 {
+      margin-top: 0;
+    }
+
+    .coming-soon {
+      padding: 0.7rem 0.95rem;
+      border-radius: 999px;
+      color: #0a5c5c;
+      background: #d6f4ef;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .leader-card {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 1rem;
+      align-items: center;
+      min-height: 124px;
+      padding: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.055);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .leader-card:hover {
+      color: var(--text);
+      transform: translateY(-3px);
+      border-color: rgba(47, 131, 197, 0.4);
+    }
+
+    .leader-card .person-avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0;
+      border-radius: 19px;
+      font-size: 1.05rem;
+    }
+
+    .leader-role {
+      margin-top: 0.35rem;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .edition-card {
+      display: grid;
+      place-items: center;
+      min-height: 88px;
+      padding: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #ffffff;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 850;
+      line-height: 1.3;
+      box-shadow: 0 8px 22px rgba(11, 34, 57, 0.045);
+    }
+
+    .site-footer {
+      padding: 3rem 1.5rem;
+      color: rgba(255, 255, 255, 0.72);
+      background: var(--ink);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .footer-inner strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .footer-inner a {
+      color: var(--cyan);
+    }
+
+    .footer-meta {
+      text-align: right;
+    }
+
+    @media (max-width: 1023px) {
+      .site-nav .navbar-menu {
+        padding: 0.45rem;
+        background: rgba(7, 26, 44, 0.99);
+      }
+
+      .hero-pillars,
+      .topic-grid,
+      .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .edition-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .drivex-hero {
+        min-height: auto;
+        padding-top: 112px;
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 16vw, 4.6rem);
+      }
+
+      .hero-pillars,
+      .section-heading,
+      .intro-grid,
+      .paper-layout,
+      .award-banner,
+      .challenge-card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        gap: 1.1rem;
+      }
+
+      .topic-grid,
+      .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .person-card {
+        min-height: 218px;
+      }
+
+      .award-pool {
+        white-space: normal;
+      }
+
+      .footer-inner {
+        display: block;
+      }
+
+      .footer-meta {
+        margin-top: 1.2rem;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .section-shell {
+        padding: 4.2rem 1rem;
+      }
+
+      .hero-meta,
+      .hero-actions {
+        display: grid;
+      }
+
+      .hero-actions .button {
+        justify-content: center;
+      }
+
+      .people-grid,
+      .edition-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .person-card {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 1rem;
+        align-items: center;
+        min-height: auto;
+      }
+
+      .person-avatar {
+        width: 72px;
+        height: 72px;
+        margin: 0;
+        border-radius: 18px;
+      }
+
+      .person-card::after {
+        display: none;
+      }
+
+      .program-table th,
+      .program-table td {
+        padding: 0.75rem 0.7rem;
+      }
+
+      .program-table td:first-child {
+        width: 114px;
+        white-space: normal;
+      }
+
+      .date-row {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+    /* DriveX@CVPR 2027 / IV 2027 additions */
+    .invited-tag {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: var(--wash-2);
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .program-table tr.row-keynote td { background: #e3f2fb; }
+    .program-table tr.row-panel td { background: #f6e5ef; }
+    .program-table tr.row-social td { background: #fbf8dc; }
+    .program-table tr.row-paper td { background: #dff3ec; }
+    .program-table tr.row-challenge td { background: #fbeed6; }
+    .program-table tr.row-open td { background: #f1f2f3; }
+
+    .track-table td:first-child { width: 110px; }
+    .track-table td:last-child { white-space: nowrap; }
+
+    .paper-card .track-label + h3 { margin-top: 0.6rem; }
+    .paper-card ul + .track-label { margin-top: 1.1rem; }
+    .dates-card .date-list + h3 { margin-top: 1.2rem; }
+
+    #paper-track .award-banner,
+    .challenge-details,
+    .pc-block { margin-top: 2rem; }
+
+    .pc-block h3 {
+      margin-bottom: 1rem;
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .pc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.6rem 1.2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pc-list li {
+      display: flex;
+      flex-direction: column;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .pc-list a { color: var(--ink); font-weight: 700; }
+    .pc-list span { color: var(--muted); font-size: 0.85rem; }
+
+    /* DriveX@IV 2027 additions */
+    .person-card.no-link::after { display: none; }
+    .person-card.no-link:hover { transform: none; border-color: var(--line); box-shadow: 0 12px 32px rgba(11, 34, 57, 0.065); }
+
+    .person-expertise {
+      margin: 0.35rem 0 0;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .panel-card {
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--line);
+      border-left: 5px solid #c98bb0;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.055);
+    }
+
+    .panel-card h3 {
+      margin: 0.2rem 0 0.4rem;
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 850;
+      line-height: 1.3;
+    }
+
+    .panel-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .prize-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .prize-list div {
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .prize-list strong { display: block; color: var(--gold); font-size: 1.15rem; }
+    .prize-list span { color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; }
+
+    .sponsor-band {
+      padding: 2.2rem;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(65, 199, 199, 0.18), transparent 35%),
+        linear-gradient(125deg, var(--ink), #123d63);
+      box-shadow: var(--shadow);
+    }
+
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .sponsor-tile {
+      display: grid;
+      grid-template-rows: 92px auto;
+      gap: 0.6rem;
+      align-items: center;
+      justify-items: center;
+      padding: 1.1rem 0.9rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    a.sponsor-tile:hover {
+      color: #ffffff;
+      transform: translateY(-3px);
+      border-color: rgba(65, 199, 199, 0.55);
+      background: rgba(65, 199, 199, 0.08);
+    }
+
+    .sponsor-tile img {
+      max-width: 100%;
+      max-height: 76px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .sponsor-tile .sponsor-name { font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
+    .sponsor-tile .sponsor-editions { display: block; margin-top: 0.15rem; color: rgba(255, 255, 255, 0.55); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
+
+    .sponsor-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .sponsor-cta a.button {
+      height: auto;
+      padding: 0.72rem 1.15rem;
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--cyan);
+      font-weight: 800;
+    }
+
+    .photo-credit {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.7rem;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.7rem;
+    }
+
+    .photo-credit a { color: inherit; text-decoration: underline; }
+
+    @media (min-width: 1024px) {
+      .edition-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1023px) {
+      .sponsor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .panel-grid, .prize-list { grid-template-columns: 1fr; }
+      .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sponsor-band { padding: 1.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container is-max-widescreen">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="#top" aria-label="DriveX IV 2027 home">
+          <span class="brand-lockup">
+            <img class="brand-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
+            <span class="brand-copy">
+              <strong>@ IV 2027</strong>
+              <span>Foundation models × intelligent vehicles</span>
+            </span>
+          </span>
+        </a>
+        <button class="navbar-burger" aria-label="Open navigation menu" aria-expanded="false" data-target="main-menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="main-menu" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#introduction">Introduction</a>
+          <a class="navbar-item" href="#topics">Topics</a>
+          <a class="navbar-item" href="#schedule">Schedule</a>
+          <a class="navbar-item" href="#speakers">Speakers</a>
+          <a class="navbar-item" href="#paper-track">Papers</a>
+          <a class="navbar-item" href="#challenges">Challenge</a>
+          <a class="navbar-item" href="#sponsors">Sponsors</a>
+          <a class="navbar-item" href="#organizers">Organizers</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="drivex-hero">
+    <div class="hero-inner">
+      <img class="hero-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
+      <div class="hero-kicker">
+        <span class="dot" aria-hidden="true"></span>
+        DriveX Workshop · IEEE Intelligent Vehicles Symposium 2027
+      </div>
+      <h1 class="hero-title">Foundation Models for <span>Autonomous Driving</span></h1>
+      <p class="hero-subtitle">
+        A full-day IV forum on vision-language-action models, world models, V2X cooperation, safety validation, and human-centred autonomy, with keynotes, interactive panels, IEEE-published papers, live demos, and the eight-track DriveX Challenge.
+      </p>
+
+      <div class="hero-meta" aria-label="Workshop details">
+        <span><i class="fas fa-calendar-alt" aria-hidden="true"></i>June 15, 2027 (TBC)</span>
+        <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Perth, Australia</span>
+        <span><i class="fas fa-clock" aria-hidden="true"></i>Full day · In person</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button primary-cta" href="#paper-track"><i class="fas fa-file-alt" aria-hidden="true"></i>&nbsp; Call for Papers</a>
+        <a class="button secondary-cta" href="#challenges"><i class="fas fa-flag-checkered" aria-hidden="true"></i>&nbsp; DriveX Challenge</a>
+        <a class="button secondary-cta" href="#speakers"><i class="fas fa-microphone" aria-hidden="true"></i>&nbsp; Invited Speakers</a>
+      </div>
+
+      <div class="hero-pillars" aria-label="Workshop focus areas">
+        <div class="hero-pillar">
+          <strong>Foundation Models in the Vehicle</strong>
+          <span>VLA reasoning, world models, and 3D/4D perception for driving.</span>
+        </div>
+        <div class="hero-pillar">
+          <strong>Validation and Safety</strong>
+          <span>Closed-loop testing, operational design domains, and robust sensing.</span>
+        </div>
+        <div class="hero-pillar">
+          <strong>Cooperation and People</strong>
+          <span>V2X, connected infrastructure, and human-vehicle interaction.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="introduction" class="section-shell is-white">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Workshop vision</div>
+            <h2 class="section-title">Safe, cooperative, and human-centred intelligent vehicles</h2>
+          </div>
+          <p class="section-lead">
+            DriveX@IV 2027 brings together researchers and practitioners from intelligent vehicles, intelligent transportation, robotics, and machine learning to discuss foundation models for autonomous driving.
+          </p>
+        </div>
+
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p>
+              Intelligent vehicles are moving from modular pipelines toward foundation models that connect perception, language, prediction, and action. Vision-language-action models now explain their driving decisions, generative world models enable closed-loop testing, and connected vehicles and roadside infrastructure share what a single car cannot see.
+            </p>
+            <p>
+              Deploying these models raises open questions that are central to the IV community. How do we validate learned driving policies? What should vehicles share with each other and with the infrastructure? How do people understand and trust them? The IV community brings what these models still lack: experience in safety validation, vehicle dynamics and control, V2X communication, roadside sensing, sensor robustness, human factors, and real-world deployment.
+            </p>
+            <p>
+              The full-day program features 16 keynotes from academia and industry on four continents, two interactive panels, peer-reviewed papers published in the IEEE IV Workshops Proceedings, the DriveX Challenge, two poster sessions with live demos, and a mentoring lunch that pairs students with senior researchers. Talks are recorded and published online. DriveX is part of the <a href="https://drivex.network" target="_blank" rel="noopener noreferrer">DriveX ecosystem</a>.
+            </p>
+          </div>
+          <aside class="outcome-card" aria-label="Workshop questions">
+            <h3>Four questions for IV 2027</h3>
+            <ul>
+              <li><strong>Grounding.</strong> How do VLA and world models stay geometrically and physically consistent in 3D and over time?</li>
+              <li><strong>Validation.</strong> How do we test learned policies in closed loop and show that they are safe within an operational design domain?</li>
+              <li><strong>Cooperation.</strong> How should vehicles and infrastructure share learned representations under bandwidth, latency, and trust constraints?</li>
+              <li><strong>People.</strong> How do passengers, drivers, and vulnerable road users interact with vehicles that reason in language?</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics" class="section-shell is-tinted">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Call for participation</div>
+            <h2 class="section-title">Topics of interest</h2>
+          </div>
+          <p class="section-lead">
+            We welcome research spanning algorithms, systems, datasets, evaluation, and real-world deployment at the intersection of foundation models and intelligent vehicles.
+          </p>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card"><i class="fas fa-language" aria-hidden="true"></i><strong>Vision-Language-Action models and driving reasoning</strong></div>
+          <div class="topic-card"><i class="fas fa-globe" aria-hidden="true"></i><strong>World models and generative simulation</strong></div>
+          <div class="topic-card"><i class="fas fa-cubes" aria-hidden="true"></i><strong>3D/4D perception and occupancy</strong></div>
+          <div class="topic-card"><i class="fas fa-broadcast-tower" aria-hidden="true"></i><strong>V2X cooperative perception and planning</strong></div>
+          <div class="topic-card"><i class="fas fa-shield-alt" aria-hidden="true"></i><strong>Safety validation and verification</strong></div>
+          <div class="topic-card"><i class="fas fa-cloud-rain" aria-hidden="true"></i><strong>Robust sensing and adverse weather</strong></div>
+          <div class="topic-card"><i class="fas fa-microchip" aria-hidden="true"></i><strong>Efficient on-vehicle deployment</strong></div>
+          <div class="topic-card"><i class="fas fa-comments" aria-hidden="true"></i><strong>Human-vehicle interaction and trust</strong></div>
+          <div class="topic-card"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>Datasets, benchmarks, and digital twins</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section-shell is-white">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Full-day program</div>
+            <h2 class="section-title">Tentative schedule</h2>
+          </div>
+          <p class="section-lead">
+            The morning focuses on foundation models for perception, planning, and validation inside the vehicle, and the afternoon on cooperative, connected, and human-centred autonomy. Each half day ends with a panel of its keynote speakers. All times are local (AWST).
+          </p>
+        </div>
+
+        <div class="table-shell">
+          <table class="program-table">
+            <caption class="sr-only">Tentative full-day program for the DriveX workshop at IEEE IV 2027</caption>
+            <thead>
+              <tr><th>Time</th><th>Program</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-open"><td>08:00–08:10</td><td>Opening remarks</td></tr>
+              <tr class="row-keynote"><td>08:10–09:30</td><td>Keynotes I (4 × 20 min)</td></tr>
+              <tr class="row-paper"><td>09:30–10:00</td><td>Paper orals (3 × 10 min)</td></tr>
+              <tr class="row-social"><td>10:00–10:30</td><td>Coffee break and poster session I</td></tr>
+              <tr class="row-keynote"><td>10:30–11:50</td><td>Keynotes II (4 × 20 min)</td></tr>
+              <tr class="row-panel"><td>11:50–12:30</td><td>Panel I: Foundation models in the vehicle</td></tr>
+              <tr class="row-social"><td>12:30–13:30</td><td>Lunch and mentoring tables</td></tr>
+              <tr class="row-keynote"><td>13:30–14:50</td><td>Keynotes III (4 × 20 min)</td></tr>
+              <tr class="row-challenge"><td>14:50–15:20</td><td>Challenge winner talks (3 × 10 min)</td></tr>
+              <tr class="row-social"><td>15:20–15:50</td><td>Coffee, poster session II, and live demos</td></tr>
+              <tr class="row-keynote"><td>15:50–17:10</td><td>Keynotes IV (4 × 20 min)</td></tr>
+              <tr class="row-panel"><td>17:10–17:50</td><td>Panel II: Cooperation, infrastructure, and people</td></tr>
+              <tr class="row-challenge"><td>17:50–18:00</td><td>Awards: three paper and three challenge awards</td></tr>
+              <tr class="row-open"><td>18:00–18:05</td><td>Closing remarks and group photo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-grid">
+          <article class="panel-card">
+            <span class="track-label"><i class="fas fa-users" aria-hidden="true"></i>Panel I · Morning</span>
+            <h3>Foundation models in the vehicle: what must be verified before deployment?</h3>
+            <p>Moderated by Rui Song.</p>
+          </article>
+          <article class="panel-card">
+            <span class="track-label"><i class="fas fa-users" aria-hidden="true"></i>Panel II · Afternoon</span>
+            <h3>Who should the car talk to? Cooperation, infrastructure, and people</h3>
+            <p>Moderated by Lena Wild.</p>
+          </article>
+        </div>
+        <p class="schedule-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Before each panel, the room and the remote audience vote on a contested proposition, and the vote is repeated afterwards. Half of the panel time is reserved for questions from the room and a moderated online queue. Speakers who cannot travel present live via Zoom. All keynotes and panels are recorded and, with the speakers' permission, published on <a href="https://www.youtube.com/@MobilityUCLA" target="_blank" rel="noopener noreferrer">YouTube</a>. The schedule is tentative and subject to the final IV 2027 program.</span></p>
+      </div>
+    </section>
+
+    <section id="speakers" class="section-shell is-tinted">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Academic and industry perspectives</div>
+            <h2 class="section-title">Invited speakers</h2>
+          </div>
+          <p class="section-lead">
+            We have invited leaders in perception, safety validation, V2X and cooperative driving, human factors, and production autonomy from nine countries on four continents. The final speaker lineup and talk titles will be announced on this page.
+          </p>
+        </div>
+
+        <div class="people-grid">
+          <a class="person-card" href="https://www.mrt.kit.edu/english/mitarbeiter_stiller.php" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>CS</span><img src="static/img/christoph_stiller.jpg" alt="Portrait of Christoph Stiller" loading="lazy"></div>
+            <div><p class="person-name">Christoph Stiller</p><p class="person-affiliation">Karlsruhe Institute of Technology</p><p class="person-expertise">Perception, mapping, and verification</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://profiles.ucr.edu/app/home/profile/barth" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>MB</span><img src="static/img/matthew_barth.jpg" alt="Portrait of Matthew Barth" loading="lazy"></div>
+            <div><p class="person-name">Matthew Barth</p><p class="person-affiliation">UC Riverside</p><p class="person-expertise">Connected and sustainable mobility</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://traffic.engin.umich.edu/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>HL</span><img src="static/img/henry_liu.jpg" alt="Portrait of Henry Liu" loading="lazy"></div>
+            <div><p class="person-name">Henry Liu</p><p class="person-affiliation">University of Michigan</p><p class="person-expertise">AV safety validation and Mcity</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.linkedin.com/in/arnaud-de-la-fortelle" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>AF</span><img src="static/img/arnaud_de_la_fortelle.jpg" alt="Portrait of Arnaud de La Fortelle" loading="lazy"></div>
+            <div><p class="person-name">Arnaud de La Fortelle</p><p class="person-affiliation">Heex Technologies</p><p class="person-expertise">Operational design domains and data-driven validation</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://invett.aut.uah.es/sotelo/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>MS</span><img src="static/img/miguel_angel_sotelo.jpg" alt="Portrait of Miguel Ángel Sotelo" loading="lazy"></div>
+            <div><p class="person-name">Miguel Ángel Sotelo</p><p class="person-affiliation">University of Alcalá</p><p class="person-expertise">Intention prediction and automated driving</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://research-repository.uwa.edu.au/en/persons/thomas-braunl/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>TB</span><img src="static/img/thomas_braunl.jpg" alt="Portrait of Thomas Bräunl" loading="lazy"></div>
+            <div><p class="person-name">Thomas Bräunl</p><p class="person-affiliation">University of Western Australia</p><p class="person-expertise">Autonomous shuttles and electric vehicles</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.linkedin.com/in/misener/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JM</span><img src="static/img/james_misener.jpg" alt="Portrait of James (Jim) Misener" loading="lazy"></div>
+            <div><p class="person-name">James (Jim) Misener</p><p class="person-affiliation">WSP</p><p class="person-expertise">V2X and digital infrastructure</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://research.jku.at/en/persons/cristina-olaverri-monreal/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>CO</span><img src="static/img/cristina_olaverri_monreal.jpg" alt="Portrait of Cristina Olaverri-Monreal" loading="lazy"></div>
+            <div><p class="person-name">Cristina Olaverri-Monreal</p><p class="person-affiliation">Johannes Kepler University Linz</p><p class="person-expertise">Human factors, HMI, and ITS</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://research.qut.edu.au/qcr/?p=9466" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SG</span><img src="static/img/sebastien_glaser.jpg" alt="Portrait of Sébastien Glaser" loading="lazy"></div>
+            <div><p class="person-name">Sébastien Glaser</p><p class="person-affiliation">Queensland University of Technology</p><p class="person-expertise">Human-centred automation</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://scholar.google.com/citations?user=wyjZbeMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>CW</span><img src="static/img/cathy_wu.jpg" alt="Portrait of Cathy Wu" loading="lazy"></div>
+            <div><p class="person-name">Cathy Wu</p><p class="person-affiliation">MIT</p><p class="person-expertise">Reinforcement learning and mixed-autonomy traffic</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://ave.kaist.ac.kr/professor/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SK</span><img src="static/img/seunghyun_kong.jpg" alt="Portrait of Seung-Hyun Kong" loading="lazy"></div>
+            <div><p class="person-name">Seung-Hyun Kong</p><p class="person-affiliation">KAIST</p><p class="person-expertise">Localization and perception</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://ignacioalvmar.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>IA</span><img src="static/img/ignacio_alvarez.jpg" alt="Portrait of Ignacio Alvarez" loading="lazy"></div>
+            <div><p class="person-name">Ignacio Alvarez</p><p class="person-affiliation">Technische Hochschule Ingolstadt</p><p class="person-expertise">Trustworthy AI for automated vehicles</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.sems.qmul.ac.uk/staff/v.donzella" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>VD</span><img src="static/img/valentina_donzella.jpg" alt="Portrait of Valentina Donzella" loading="lazy"></div>
+            <div><p class="person-name">Valentina Donzella</p><p class="person-affiliation">Queen Mary University of London</p><p class="person-expertise">Automotive sensors and robustness</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="http://www.iasl.info.gifu-u.ac.jp/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>AC</span><img src="static/img/alexander_carballo.jpg" alt="Portrait of Alexander Carballo" loading="lazy"></div>
+            <div><p class="person-name">Alexander Carballo</p><p class="person-affiliation">Gifu University</p><p class="person-expertise">LiDAR perception and open AV stacks</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://tlab.hongo.wide.ad.jp/People/manabu-tsukada/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>MT</span><img src="static/img/manabu_tsukada.jpg" alt="Portrait of Manabu Tsukada" loading="lazy"></div>
+            <div><p class="person-name">Manabu Tsukada</p><p class="person-affiliation">University of Tokyo</p><p class="person-expertise">V2X and collective perception</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.mos.ed.tum.de/avs/team/prof-dr-ing-johannes-betz/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JB</span><img src="static/img/johannes_betz.jpg" alt="Portrait of Johannes Betz" loading="lazy"></div>
+            <div><p class="person-name">Johannes Betz</p><p class="person-affiliation">Technical University of Munich</p><p class="person-expertise">Autonomous racing and AV software</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://ziranw.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>ZW</span><img src="static/img/ziran_wang.jpg" alt="Portrait of Ziran Wang" loading="lazy"></div>
+            <div><p class="person-name">Ziran Wang</p><p class="person-affiliation">Purdue University</p><p class="person-expertise">VLM-based driving and digital twins</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://mobility-lab.seas.ucla.edu/about/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JM</span><img src="static/img/jiaqi_ma.jpg" alt="Portrait of Jiaqi Ma" loading="lazy"></div>
+            <div><p class="person-name">Jiaqi Ma</p><p class="person-affiliation">UCLA</p><p class="person-expertise">Cooperative driving and V2X</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.linkedin.com/in/avediska" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SA</span><img src="static/img/sergei_avedisov.jpg" alt="Portrait of Sergei Avedisov" loading="lazy"></div>
+            <div><p class="person-name">Sergei Avedisov</p><p class="person-affiliation">Toyota Motor North America R&amp;D</p><p class="person-expertise">Cooperative driving automation</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.rossgreer.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>RG</span><img src="static/img/ross_greer.jpg" alt="Portrait of Ross Greer" loading="lazy"></div>
+            <div><p class="person-name">Ross Greer</p><p class="person-affiliation">UC Merced</p><p class="person-expertise">Language-conditioned driving</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://www.linkedin.com/in/pegadoflavian/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>FP</span><img src="static/img/flavian_pegado.jpg" alt="Portrait of Flavian Pegado" loading="lazy"></div>
+            <div><p class="person-name">Flavian Pegado</p><p class="person-affiliation">Wayve</p><p class="person-expertise">End-to-end embodied AI</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+          <a class="person-card" href="https://about.uq.edu.au/experts/54448" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SP</span><img src="static/img/stephany_berrio_perez.jpg" alt="Portrait of Stephany Berrio Perez" loading="lazy"></div>
+            <div><p class="person-name">Stephany Berrio Perez</p><p class="person-affiliation">University of Queensland</p><p class="person-expertise">V2X perception and localisation</p><span class="invited-tag">Invited speaker</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="paper-track" class="section-shell is-white">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Call for papers</div>
+            <h2 class="section-title">Archival and non-archival paper tracks</h2>
+          </div>
+          <p class="section-lead">
+            Submit full papers to the IEEE IV 2027 Workshops Proceedings, or share extended abstracts and recently published work in the non-archival track. Each paper receives at least two single-blind reviews.
+          </p>
+        </div>
+
+        <div class="paper-layout">
+          <article class="paper-card">
+            <span class="track-label"><i class="fas fa-book" aria-hidden="true"></i>Archival</span>
+            <h3>Full papers</h3>
+            <ul>
+              <li>IEEE IV paper format, 6 pages (up to 2 additional pages)</li>
+              <li>Submitted through PaperPlaza</li>
+              <li>Published in IEEE Xplore as part of the IEEE IV Workshops Proceedings</li>
+            </ul>
+            <span class="track-label"><i class="fas fa-unlock-alt" aria-hidden="true"></i>Non-archival</span>
+            <h3>Extended abstracts</h3>
+            <ul>
+              <li>2 to 4 pages, or recently published work</li>
+              <li>Presented as posters and linked on the workshop website</li>
+            </ul>
+            <p>Contributed papers must address at least one of the workshop topics. Reviewers assess relevance, technical soundness, novelty, and clarity. All accepted papers are presented as posters, and the area chairs select three papers with closed-loop or real-vehicle results for oral presentations. Authors who cannot obtain a visa or travel funding may present with a pre-recorded video and a live Zoom Q&amp;A.</p>
+            <span class="coming-button" aria-disabled="true"><i class="fas fa-hourglass-half" aria-hidden="true"></i>Submission link and detailed instructions coming soon</span>
+          </article>
+
+          <aside class="dates-card" aria-label="Paper track dates">
+            <span class="track-label"><i class="fas fa-calendar-check" aria-hidden="true"></i>Important dates (AoE)</span>
+            <h3>Archival track</h3>
+            <dl class="date-list">
+              <div class="date-row"><dt>Dec. 15, 2026</dt><dd>Call for papers</dd></div>
+              <div class="date-row"><dt>Feb. 1, 2027</dt><dd>Submission deadline</dd></div>
+              <div class="date-row"><dt>Mar. 1</dt><dd>Notification of acceptance</dd></div>
+              <div class="date-row"><dt>Mar. 15</dt><dd>Camera-ready deadline</dd></div>
+              <div class="date-row"><dt>Apr. 1</dt><dd>Accepted papers and posters online</dd></div>
+            </dl>
+            <h3>Non-archival track</h3>
+            <dl class="date-list">
+              <div class="date-row"><dt>Apr. 15</dt><dd>Extended-abstract deadline</dd></div>
+              <div class="date-row"><dt>May 6</dt><dd>Notification</dd></div>
+              <div class="date-row"><dt>Jun. 15 (TBC)</dt><dd>Workshop at IV 2027, Perth</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="award-banner">
+          <div class="award-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+          <div>
+            <h3>Three paper awards</h3>
+            <p>Selected by the area chairs from the program committee's nominations and presented in the closing session. All winners receive certificates.</p>
+            <div class="prize-list">
+              <div><strong>USD 500</strong><span>Best paper</span></div>
+              <div><strong>USD 300</strong><span>Best paper runner-up</span></div>
+              <div><strong>USD 200</strong><span>Best poster</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-block">
+          <h3>Program committee</h3>
+          <ul class="pc-list">
+            <li><a href="https://hangqiu.github.io/" target="_blank" rel="noopener noreferrer">Hang Qiu</a><span>UC Riverside</span></li>
+            <li><a href="https://www-lmd.ist.hokudai.ac.jp/member/guang-li/" target="_blank" rel="noopener noreferrer">Guang Li</a><span>Hokkaido University</span></li>
+            <li><a href="https://vveicao.github.io/" target="_blank" rel="noopener noreferrer">Wei Cao</a><span>UIUC</span></li>
+            <li><a href="https://www.ivi.fraunhofer.de/" target="_blank" rel="noopener noreferrer">Markus Gross</a><span>Fraunhofer IVI</span></li>
+            <li><a href="https://jiachenli94.github.io/" target="_blank" rel="noopener noreferrer">Jiachen Li</a><span>UC Riverside</span></li>
+            <li><a href="https://www.linkedin.com/in/shivaaher/" target="_blank" rel="noopener noreferrer">Shiva Aher</a><span>Ford Motor Company</span></li>
+            <li><a href="https://sites.google.com/site/yitingchen0524/" target="_blank" rel="noopener noreferrer">Yi-Ting Chen</a><span>NYCU</span></li>
+            <li><a href="https://federicotombari.github.io/" target="_blank" rel="noopener noreferrer">Federico Tombari</a><span>Google and TUM</span></li>
+            <li><a href="https://www.linkedin.com/in/marcunzueta" target="_blank" rel="noopener noreferrer">Marc Unzueta</a><span>Cruise</span></li>
+            <li><a href="https://zhenzhel.github.io/" target="_blank" rel="noopener noreferrer">Zhenzhen Liu</a><span>Cornell University</span></li>
+            <li><a href="https://jinsuyoo.info/" target="_blank" rel="noopener noreferrer">Jinsu Yoo</a><span>Ohio State University</span></li>
+            <li><a href="https://www.sydney.edu.au/engineering/about/our-people/academic-staff/mao-shan.html" target="_blank" rel="noopener noreferrer">Mao Shan</a><span>University of Sydney</span></li>
+            <li><a href="https://aroitberg.github.io/" target="_blank" rel="noopener noreferrer">Alina Roitberg</a><span>University of Münster</span></li>
+            <li><a href="https://profiles.ucr.edu/app/home/profile/guoyuanw" target="_blank" rel="noopener noreferrer">Guoyuan Wu</a><span>UC Riverside</span></li>
+            <li><a href="https://www.linkedin.com/in/arpita-v-0a14a422/" target="_blank" rel="noopener noreferrer">Arpita Vats</a><span>LinkedIn</span></li>
+            <li><a href="https://yhccchen.github.io/personal-website/" target="_blank" rel="noopener noreferrer">Yu-Hsiang Chen</a><span>NYCU</span></li>
+            <li><a href="https://minhungchen.netlify.app/" target="_blank" rel="noopener noreferrer">Min-Hung Chen</a><span>NVIDIA</span></li>
+            <li><a href="https://www.linkedin.com/in/anant-subramanian/" target="_blank" rel="noopener noreferrer">Anant Subramanian</a><span>Waymo</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenges" class="section-shell is-tinted">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Benchmark program</div>
+            <h2 class="section-title">DriveX Challenge: eight tracks</h2>
+          </div>
+          <p class="section-lead">
+            As at DriveX@IV 2026 and DriveX@ITSC 2026, the workshop hosts the DriveX Challenge on open datasets. Each track runs on a public leaderboard with a validation and a held-out test phase, and is led by organizers who co-created its dataset.
+          </p>
+        </div>
+
+        <div class="table-shell">
+          <table class="program-table track-table">
+            <caption class="sr-only">DriveX Challenge tracks at IV 2027</caption>
+            <thead>
+              <tr><th>Track</th><th>Dataset</th><th>Task</th><th>Main metric</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Track 1</td><td><a href="https://tum-traffic-dataset.github.io/tumtraf-v2x/" target="_blank" rel="noopener noreferrer">TUMTraf-V2X</a></td><td>V2I cooperative 3D detection</td><td>mAP<sub>3D</sub></td></tr>
+              <tr><td>Track 2</td><td><a href="https://mi3-lab.github.io/doScenes_challenge" target="_blank" rel="noopener noreferrer">doScenes</a></td><td>Language-instructed driving</td><td>ADE / FDE</td></tr>
+              <tr><td>Track 3</td><td><a href="https://mdrive-challenge.github.io/" target="_blank" rel="noopener noreferrer">MDrive</a></td><td>Closed-loop cooperative driving</td><td>Driving score</td></tr>
+              <tr><td>Track 4</td><td><a href="https://rise-ai-workshop.github.io/" target="_blank" rel="noopener noreferrer">nuReasoning</a></td><td>Long-tail driving reasoning with VLAs</td><td>Accuracy</td></tr>
+              <tr><td>Track 5</td><td>Mixed Signals</td><td>V2X 3D detection with heterogeneous LiDARs</td><td>mAP<sub>3D</sub></td></tr>
+              <tr><td>Track 6</td><td>UrbanTwin–LUMPI</td><td>Sim-to-real roadside LiDAR 3D detection</td><td>mAP<sub>3D</sub></td></tr>
+              <tr><td>Track 7</td><td>UrbanTwin–V2X-Real</td><td>Sim-to-real cooperative LiDAR 3D detection</td><td>mAP<sub>3D</sub></td></tr>
+              <tr><td>Track 8</td><td><a href="https://hetroddata.github.io/HetroD/challenge.html" target="_blank" rel="noopener noreferrer">HetroD</a></td><td>Heterogeneous traffic simulation</td><td>Realism score</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="paper-layout challenge-details">
+          <article class="paper-card">
+            <span class="track-label"><i class="fas fa-award" aria-hidden="true"></i>Awards</span>
+            <h3>Certificates and prizes</h3>
+            <p>The top three teams receive challenge awards provided by our sponsors (USD 500, 300, and 200) and certificates, and present their solutions in the challenge session.</p>
+            <ul>
+              <li>Evaluation containers are frozen before the test phase, and test labels are withheld</li>
+              <li>Prize eligibility requires a technical report and public code, and winning entries are re-run by the track leads</li>
+              <li>Teams must disclose external data and pre-trained models</li>
+              <li>Organizers' own groups are excluded from prizes</li>
+              <li>Leaderboards stay open after the workshop as living benchmarks</li>
+            </ul>
+          </article>
+          <aside class="dates-card" aria-label="Challenge dates">
+            <span class="track-label"><i class="fas fa-calendar-check" aria-hidden="true"></i>Challenge timeline (2027)</span>
+            <h3>Milestones</h3>
+            <dl class="date-list">
+              <div class="date-row"><dt>Feb. 1</dt><dd>Challenge opens: dev kits and baselines</dd></div>
+              <div class="date-row"><dt>Apr. 15</dt><dd>Test phase opens</dd></div>
+              <div class="date-row"><dt>May 15</dt><dd>Submission deadline</dd></div>
+              <div class="date-row"><dt>May 20</dt><dd>Final schedule and talk titles online</dd></div>
+              <div class="date-row"><dt>Jun. 15 (TBC)</dt><dd>Winner talks and awards at IV 2027</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors" class="section-shell is-white">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Sponsors</div>
+            <h2 class="section-title">Supporters of the DriveX series</h2>
+          </div>
+          <p class="section-lead">
+            We thank the companies and institutions that sponsored previous DriveX workshops. Sponsors fund the paper and challenge prizes, student travel grants, and the mentoring lunch, and show live demos during the poster sessions. Sponsorship does not influence reviewing, rankings, or awards.
+          </p>
+        </div>
+
+        <div class="sponsor-band">
+          <div class="sponsor-grid">
+            <a class="sponsor-tile" href="http://motional.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/motional.png" alt="Motional logo" loading="lazy">
+              <span class="sponsor-name">Motional<span class="sponsor-editions">CVPR 2026 · ECCV 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://www.nvidia.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/nvidia.png" alt="NVIDIA logo" loading="lazy">
+              <span class="sponsor-name">NVIDIA<span class="sponsor-editions">CVPR 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://www.qualcomm.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/qualcomm.png" alt="Qualcomm logo" loading="lazy">
+              <span class="sponsor-name">Qualcomm<span class="sponsor-editions">CVPR 2025 · CVPR 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://nomadicai.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/nomadic_logo_light.svg" alt="Nomadic AI logo" loading="lazy">
+              <span class="sponsor-name">Nomadic AI<span class="sponsor-editions">CVPR 2026 · ECCV 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://xperformancerobotics.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/xpr_logo.png" alt="X Performance Robotics logo" loading="lazy">
+              <span class="sponsor-name">X Performance Robotics<span class="sponsor-editions">CVPR 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://hiwitronics.com/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/hiwitronics.png" alt="HiWiTronics logo" loading="lazy">
+              <span class="sponsor-name">HiWiTronics<span class="sponsor-editions">CVPR 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://ieee-itss.org/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/ieee_itss.png" alt="IEEE ITS Society logo" loading="lazy">
+              <span class="sponsor-name">IEEE ITS Society<span class="sponsor-editions">ECCV 2026</span></span>
+            </a>
+            <a class="sponsor-tile" href="https://www.ucf.edu/" target="_blank" rel="noopener noreferrer">
+              <img src="static/img/sponsors/ucf.png" alt="University of Central Florida logo" loading="lazy">
+              <span class="sponsor-name">University of Central Florida<span class="sponsor-editions">ECCV 2026</span></span>
+            </a>
+          </div>
+          <div class="sponsor-cta">
+            <span>Interested in sponsoring DriveX@IV 2027 in Perth?</span>
+            <a class="button" href="mailto:wz@ucla.edu?subject=Sponsoring%20DriveX%40IV%202027"><i class="fas fa-handshake" aria-hidden="true"></i>&nbsp; Become a sponsor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="organizers" class="section-shell is-tinted">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Organizing team</div>
+            <h2 class="section-title">Academia and industry, working together</h2>
+          </div>
+          <p class="section-lead">
+            38 organizers, from Ph.D. students to senior professors and industry leads, based in nine countries on four continents, span intelligent vehicles, computer vision, robotics, machine learning, intelligent transportation, and production autonomy.
+          </p>
+        </div>
+
+        <div class="leadership-grid">
+          <a class="leader-card" href="https://walzimmer.github.io/website/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>WZ</span><img src="static/img/walter_zimmer.jpeg" alt="Portrait of Walter Zimmer" loading="lazy"></div>
+            <div><p class="person-name">Walter Zimmer</p><p class="person-affiliation">UCLA and TUM</p><p class="leader-role">General Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://rruisong.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>RS</span><img src="static/img/rui_song.jpg" alt="Portrait of Rui Song" loading="lazy"></div>
+            <div><p class="person-name">Rui Song</p><p class="person-affiliation">UCLA and Cambridge</p><p class="leader-role">Program Chair · Panel I Moderator</p></div>
+          </a>
+          <a class="leader-card" href="https://sites.google.com/view/vincent-fremont-ecnantes" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>VF</span><img src="static/img/vincent_fremont.jpg" alt="Portrait of Vincent Frémont" loading="lazy"></div>
+            <div><p class="person-name">Vincent Frémont</p><p class="person-affiliation">École Centrale de Nantes</p><p class="leader-role">Program Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://www.rossgreer.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>RG</span><img src="static/img/ross_greer.jpg" alt="Portrait of Ross Greer" loading="lazy"></div>
+            <div><p class="person-name">Ross Greer</p><p class="person-affiliation">UC Merced</p><p class="leader-role">Program Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://mczhi.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>ZH</span><img src="static/img/zhiyu_huang.jpg" alt="Portrait of Zhiyu Huang" loading="lazy"></div>
+            <div><p class="person-name">Zhiyu Huang</p><p class="person-affiliation">UCLA</p><p class="leader-role">Area Chair · Challenge Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://zewei-zhou.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>ZZ</span><img src="static/img/zewei_zhou.jpg" alt="Portrait of Zewei Zhou" loading="lazy"></div>
+            <div><p class="person-name">Zewei Zhou</p><p class="person-affiliation">UCLA</p><p class="leader-role">Area Chair · Challenge Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://scholar.google.com/citations?user=KmKMahwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>HY</span><img src="static/img/haohan_yang.jpg" alt="Portrait of Haohan Yang" loading="lazy"></div>
+            <div><p class="person-name">Haohan Yang</p><p class="person-affiliation">UCLA</p><p class="leader-role">Area Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://chuhengwei.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>CW</span><img src="static/img/chuheng_wei.jpg" alt="Portrait of Chuheng Wei" loading="lazy"></div>
+            <div><p class="person-name">Chuheng Wei</p><p class="person-affiliation">UC Riverside</p><p class="leader-role">Area Chair</p></div>
+          </a>
+          <a class="leader-card" href="http://luoping.me/author/haibao-yu/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>HY</span><img src="static/img/haibao_yu.jpg" alt="Portrait of Haibao Yu" loading="lazy"></div>
+            <div><p class="person-name">Haibao Yu</p><p class="person-affiliation">Carnegie Mellon University</p><p class="leader-role">Area Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://edwardleelpz.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>PL</span><img src="static/img/peizheng_li.jpeg" alt="Portrait of Peizheng Li" loading="lazy"></div>
+            <div><p class="person-name">Peizheng Li</p><p class="person-affiliation">University of Tübingen and Mercedes-Benz</p><p class="leader-role">Area Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://olafwysocki.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>OW</span><img src="static/img/olaf_wysocki.jpg" alt="Portrait of Olaf Wysocki" loading="lazy"></div>
+            <div><p class="person-name">Olaf Wysocki</p><p class="person-affiliation">University of Cambridge</p><p class="leader-role">Area Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://www.tianhui-vicky.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>TC</span><img src="static/img/tianhui_cai.jpg" alt="Portrait of Tianhui Cai" loading="lazy"></div>
+            <div><p class="person-name">Tianhui Cai</p><p class="person-affiliation">UCLA</p><p class="leader-role">Speaker and Panel Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://handsomeyun.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>YZ</span><img src="static/img/yun_zhang.jpg" alt="Portrait of Yun Zhang" loading="lazy"></div>
+            <div><p class="person-name">Yun Zhang</p><p class="person-affiliation">UCLA</p><p class="leader-role">Speaker and Panel Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://sethzhao506.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SZ</span><img src="static/img/seth_z_zhao.jpg" alt="Portrait of Seth Z. Zhao" loading="lazy"></div>
+            <div><p class="person-name">Seth Z. Zhao</p><p class="person-affiliation">UCLA</p><p class="leader-role">Speaker and Panel Chair · Challenge Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/tony-qi-48267632/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>TQ</span><img src="static/img/xuewei_qi.jpeg" alt="Portrait of Tony (Xuewei) Qi" loading="lazy"></div>
+            <div><p class="person-name">Tony (Xuewei) Qi</p><p class="person-affiliation">Motional</p><p class="leader-role">Challenge Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://katieluo88.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>KL</span><img src="static/img/katie_luo.jpg" alt="Portrait of Katie Luo" loading="lazy"></div>
+            <div><p class="person-name">Katie Luo</p><p class="person-affiliation">Waymo</p><p class="leader-role">Challenge Chair</p></div>
+          </a>
+          <a class="leader-card" href="https://about.uq.edu.au/experts/54448" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SP</span><img src="static/img/stephany_berrio_perez.jpg" alt="Portrait of Stephany Berrio Perez" loading="lazy"></div>
+            <div><p class="person-name">Stephany Berrio Perez</p><p class="person-affiliation">University of Queensland</p><p class="leader-role">Challenge Chair · Diversity · Asia-Pacific Liaison</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/max-ronecker-929b72106/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>MR</span><img src="static/img/max_ronecker.jpg" alt="Portrait of Max Ronecker" loading="lazy"></div>
+            <div><p class="person-name">Max Ronecker</p><p class="person-affiliation">NVIDIA</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://cxy1997.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>XC</span><img src="static/img/xiangyu_chen.jpg" alt="Portrait of Xiangyu Chen" loading="lazy"></div>
+            <div><p class="person-name">Xiangyu Chen</p><p class="person-affiliation">NVIDIA</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/pegadoflavian/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>FP</span><img src="static/img/flavian_pegado.jpg" alt="Portrait of Flavian Pegado" loading="lazy"></div>
+            <div><p class="person-name">Flavian Pegado</p><p class="person-affiliation">Wayve</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://scholar.google.com/citations?user=hFraJdwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JL</span><img src="static/img/jack_langerman.jpg" alt="Portrait of Jack Langerman" loading="lazy"></div>
+            <div><p class="person-name">Jack Langerman</p><p class="person-affiliation">Zoox</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://www.rajasekharjosyula.com/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>RJ</span><img src="static/img/raj.jpeg" alt="Portrait of Rajasekhar Josyula" loading="lazy"></div>
+            <div><p class="person-name">Rajasekhar Josyula</p><p class="person-affiliation">Tesla</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/senthilyogamani/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>SY</span><img src="static/img/senthil_yogamani.jpeg" alt="Portrait of Senthil Yogamani" loading="lazy"></div>
+            <div><p class="person-name">Senthil Yogamani</p><p class="person-affiliation">Qualcomm</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/thomasmonninger/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>TM</span><img src="static/img/thomas_monninger.jpg" alt="Portrait of Thomas Monninger" loading="lazy"></div>
+            <div><p class="person-name">Thomas Monninger</p><p class="person-affiliation">Mercedes-Benz R&amp;D North America</p><p class="leader-role">Industry and Sponsors</p></div>
+          </a>
+          <a class="leader-card" href="https://energypostdoc.stanford.edu/people/zhe-fu" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>ZF</span><img src="static/img/zhe_fu.jpg" alt="Portrait of Zhe Fu" loading="lazy"></div>
+            <div><p class="person-name">Zhe Fu</p><p class="person-affiliation">Stanford University</p><p class="leader-role">Diversity and Mentoring</p></div>
+          </a>
+          <a class="leader-card" href="https://sites.google.com/site/boyilics/home" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>BL</span><img src="static/img/boyi_li.jpg" alt="Portrait of Boyi Li" loading="lazy"></div>
+            <div><p class="person-name">Boyi Li</p><p class="person-affiliation">NVIDIA</p><p class="leader-role">Diversity and Mentoring</p></div>
+          </a>
+          <a class="leader-card" href="https://lwildd.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>LW</span><img src="static/img/lena_wild.jpg" alt="Portrait of Lena Wild" loading="lazy"></div>
+            <div><p class="person-name">Lena Wild</p><p class="person-affiliation">KTH and TRATON</p><p class="leader-role">Diversity and Mentoring · Panel II Moderator</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/nils-purschke-156835202/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>NP</span><img src="static/img/nils.png" alt="Portrait of Nils Purschke" loading="lazy"></div>
+            <div><p class="person-name">Nils Purschke</p><p class="person-affiliation">UCLA and TUM</p><p class="leader-role">Web, Publicity, and Streaming</p></div>
+          </a>
+          <a class="leader-card" href="https://www.ce.cit.tum.de/air/people/xingcheng-zhou-msc/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>XZ</span><img src="static/img/xingcheng_zhou.jpeg" alt="Portrait of Xingcheng Zhou" loading="lazy"></div>
+            <div><p class="person-name">Xingcheng Zhou</p><p class="person-affiliation">Technical University of Munich</p><p class="leader-role">Web and Publicity</p></div>
+          </a>
+          <a class="leader-card" href="https://www.ce.cit.tum.de/air/people/jiajie-zhang-msc/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JZ</span><img src="static/img/jiajie_zhang.png" alt="Portrait of Jiajie Zhang" loading="lazy"></div>
+            <div><p class="person-name">Jiajie Zhang</p><p class="person-affiliation">Technical University of Munich</p><p class="leader-role">Web and Publicity</p></div>
+          </a>
+          <a class="leader-card" href="https://hucaofighting.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>HC</span><img src="static/img/hu_cao.jpg" alt="Portrait of Hu Cao" loading="lazy"></div>
+            <div><p class="person-name">Hu Cao</p><p class="person-affiliation">Southeast University</p><p class="leader-role">Web and Publicity</p></div>
+          </a>
+          <a class="leader-card" href="https://www.linkedin.com/in/lars-ullrich" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>LU</span><img src="static/img/lars_ullrich.jpg" alt="Portrait of Lars Ullrich" loading="lazy"></div>
+            <div><p class="person-name">Lars Ullrich</p><p class="person-affiliation">NEURA Robotics</p><p class="leader-role">Web and Publicity</p></div>
+          </a>
+          <a class="leader-card" href="https://graz.elsevierpure.com/en/persons/daniel-watzenig" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>DW</span><img src="static/img/daniel_watzenig.jpg" alt="Portrait of Daniel Watzenig" loading="lazy"></div>
+            <div><p class="person-name">Daniel Watzenig</p><p class="person-affiliation">TU Graz</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+          <a class="leader-card" href="https://it-caesar.de/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>HC</span><img src="static/img/holger_caesar.jpg" alt="Portrait of Holger Caesar" loading="lazy"></div>
+            <div><p class="person-name">Holger Caesar</p><p class="person-affiliation">TU Delft</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+          <a class="leader-card" href="https://boleizhou.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>BZ</span><img src="static/img/bolei_zhou.jpg" alt="Portrait of Bolei Zhou" loading="lazy"></div>
+            <div><p class="person-name">Bolei Zhou</p><p class="person-affiliation">UCLA</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+          <a class="leader-card" href="https://scholar.google.com/citations?user=LkONrRAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>MT</span><img src="static/img/mohan_trivedi.png" alt="Portrait of Mohan Trivedi" loading="lazy"></div>
+            <div><p class="person-name">Mohan Trivedi</p><p class="person-affiliation">UC San Diego</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+          <a class="leader-card" href="https://www.ce.cit.tum.de/air/people/prof-dr-ing-habil-alois-knoll/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>AK</span><img src="static/img/alois_knoll.jpg" alt="Portrait of Alois Knoll" loading="lazy"></div>
+            <div><p class="person-name">Alois Knoll</p><p class="person-affiliation">Technical University of Munich</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+          <a class="leader-card" href="https://mobility-lab.seas.ucla.edu/about/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>JM</span><img src="static/img/jiaqi_ma.jpg" alt="Portrait of Jiaqi Ma" loading="lazy"></div>
+            <div><p class="person-name">Jiaqi Ma</p><p class="person-affiliation">UCLA</p><p class="leader-role">Advisory Board</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="editions" class="section-shell is-white">
+      <div class="content-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Workshop series</div>
+            <h2 class="section-title">Other DriveX editions</h2>
+          </div>
+          <p class="section-lead">Explore programs, talks, papers, and community resources from the DriveX workshop series.</p>
+        </div>
+
+        <div class="edition-grid">
+          <a class="edition-card" href="https://drivex-workshop.github.io/cvpr2025/" target="_blank" rel="noopener noreferrer">CVPR<br>2025</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/iccv2025/" target="_blank" rel="noopener noreferrer">ICCV<br>2025</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/itsc2025/" target="_blank" rel="noopener noreferrer">ITSC<br>2025</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/cvpr2026/" target="_blank" rel="noopener noreferrer">CVPR<br>2026</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/iv2026/" target="_blank" rel="noopener noreferrer">IV<br>2026</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/eccv2026/" target="_blank" rel="noopener noreferrer">ECCV<br>2026</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/itsc2026/" target="_blank" rel="noopener noreferrer">ITSC<br>2026</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/icra2027/" target="_blank" rel="noopener noreferrer">ICRA<br>2027</a>
+          <a class="edition-card" href="https://drivex-workshop.github.io/cvpr2027/" target="_blank" rel="noopener noreferrer">CVPR<br>2027</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>DriveX@IV 2027</strong>
+        <div>Foundation Models for Autonomous Driving</div>
+        <div>Questions: <a href="mailto:wz@ucla.edu">wz@ucla.edu</a></div>
+      </div>
+      <div class="footer-meta">
+        <strong>IEEE Intelligent Vehicles Symposium 2027</strong>
+        <div>June 15–18, 2027 · Workshop day TBC</div>
+        <div>Perth, Australia</div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const burger = document.querySelector(".navbar-burger");
+      const menu = document.getElementById("main-menu");
+      const navLinks = Array.from(document.querySelectorAll(".site-nav .navbar-item[href^='#']"));
+
+      if (burger && menu) {
+        burger.addEventListener("click", function () {
+          const expanded = burger.getAttribute("aria-expanded") === "true";
+          burger.setAttribute("aria-expanded", String(!expanded));
+          burger.classList.toggle("is-active");
+          menu.classList.toggle("is-active");
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            burger.setAttribute("aria-expanded", "false");
+            burger.classList.remove("is-active");
+            menu.classList.remove("is-active");
+          });
+        });
+      }
+
+      document.querySelectorAll(".person-avatar img").forEach(function (image) {
+        image.addEventListener("error", function () {
+          image.remove();
+        });
+        if (image.complete && image.naturalWidth === 0) {
+          image.remove();
+        }
+      });
+
+      const sections = navLinks
+        .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (link) {
+              link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+            });
+          });
+        }, { rootMargin: "-32% 0px -60% 0px", threshold: 0 });
+
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+    });
+  </script>
+</body>
+</html>
